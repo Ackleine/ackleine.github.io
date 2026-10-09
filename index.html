@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Support Jarod Mowry - Tech Professional</title>
+    <title>Jarod Mowry | Independent Software &amp; IT</title>
+    <meta name="description" content="I'm Jarod, an IT professional living with disabilities and building free, open-source software. Learn about my work and optionally support the effort.">
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Courier New', monospace; background: #000; color: #00ffff; line-height: 1.6; overflow-x: hidden; }
@@ -42,7 +43,7 @@
         .discord-button { position: fixed; bottom: 140px; right: 20px; z-index: 1000; font-family: 'Courier New', monospace; font-weight: bold; border-radius: 10px; padding: 0.9rem 1.25rem; cursor: pointer; background: linear-gradient(135deg,#5865f2,#003344); border: 2px solid #5865f2; color: #fff; box-shadow: 0 0 30px rgba(0,255,255,0.06); display: inline-flex; align-items: center; gap: 10px; backdrop-filter: blur(10px); font-size: 1.05rem; }
         .discord-button .mini-logo { width: 36px; height: 36px; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; background: linear-gradient(135deg,#5865f2,#00ffff); box-shadow: 0 0 20px rgba(0,255,255,0.12); }
         /* tint and animate the mini logo inside the fixed button (supports inline SVG fallback) */
-        .discord-button .mini-logo img, .discord-button .mini-logo svg { width:20px; height:20px; filter: brightness(0) saturate(100%) invert(72%) sepia(100%) saturate(600%) hue-rotate(150deg) brightness(1); -webkit-filter: brightness(0) saturate(100%) invert(72%) sepia(100%) saturate(600%) hue-rotate(150deg) brightness(1); box-shadow:0 0 8px rgba(0,255,255,0.18); animation: discordFloat 3.2s ease-in-out infinite; }
+        .discord-button .mini-logo svg { width:22px; height:22px; color:#fff; filter:none; box-shadow:none; animation:none; }
         .discord-button span { color: #00ffff; text-shadow: 0 0 10px rgba(0,255,255,0.6); }
         .discord-button:hover { box-shadow: 0 0 50px rgba(0,255,255,0.22); transform: translateY(-2px); }
         /* Background Hello World removed per user request */
@@ -128,6 +129,70 @@
         /* Discord popup accent and shared glitch box styling */
         .discord-box { background: rgba(0, 10, 10, 0.92); border: 3px solid #00ffff; color: #00ffff; box-shadow: 0 0 40px rgba(0,255,255,0.25); }
         .glitch-box { animation: glitchBox 4s infinite; }
+        :root { color-scheme: dark; --page: #101614; --panel: #18221f; --panel-raised: #202d28; --ink: #f3f2e9; --muted: #b4c0b8; --line: #34453c; --accent: #b7e4a1; --accent-ink: #17231a; }
+        * { box-sizing: border-box; }
+        body { background: var(--page); color: var(--ink); font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif; line-height: 1.65; }
+        #three-bg { opacity: 0.12; pointer-events: none; }
+        #loading-screen { display: none !important; }
+        #main-content { display: block; }
+        .hidden { display: block; }
+        header { max-width: 1120px; margin: 0 auto; padding: 6rem 2rem 4rem; text-align: left; background: transparent; border: 0; box-shadow: none; animation: none; }
+        #header-terminal { min-height: 0; margin: 0 0 0.75rem; color: var(--ink); font-size: clamp(2.8rem, 7vw, 5rem); font-weight: 750; letter-spacing: -0.06em; line-height: 1.05; animation: none; }
+        .header-cursor { display: none; }
+        header p { max-width: 680px; color: var(--muted); font-size: 1.15rem; animation: none; }
+        header p:first-of-type { color: var(--accent); font-size: 0.88rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
+        header a { color: var(--accent); border: 0; }
+        nav { position: sticky; top: 0; display: flex; justify-content: center; gap: 0.5rem; padding: 0.75rem 1rem; background: rgba(16, 22, 20, 0.9); border: 0; border-block: 1px solid var(--line); backdrop-filter: blur(14px); animation: none; }
+        nav a { margin: 0; padding: 0.55rem 0.9rem; color: var(--muted); border: 0; border-radius: 999px; font-size: 0.95rem; animation: none; }
+        nav a:hover, nav a.active { color: var(--ink); background: var(--panel-raised); border: 0; box-shadow: none; }
+        .container { max-width: 960px; padding: 2rem 1.5rem; }
+        .section { margin: 1.25rem 0; padding: clamp(1.35rem, 4vw, 2.5rem); background: rgba(24, 34, 31, 0.96); border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.16); backdrop-filter: blur(10px); animation: none; }
+        .section h2 { margin-bottom: 1.25rem; padding-bottom: 0.75rem; color: var(--ink); border-bottom: 1px solid var(--line); font-size: clamp(1.45rem, 3vw, 2rem); letter-spacing: -0.03em; text-shadow: none; animation: none; }
+        .section p { color: var(--muted); animation: none; }
+        .highlight-box { padding: 1.5rem; background: rgba(183, 228, 161, 0.08); border: 1px solid rgba(183, 228, 161, 0.25); border-radius: 14px; }
+        .highlight-box h3 { margin-bottom: 0.65rem; color: var(--accent); }
+        .work-history, .tool-box, .need-card, .custom-amount, .paypal-security { background: var(--panel-raised); border: 1px solid var(--line); border-radius: 14px; box-shadow: none; animation: none; }
+        .work-history { padding: 1.35rem; }
+        .work-item { border-color: var(--accent); }
+        .work-item h4, .work-history h3, .tool-box h3 { color: var(--ink) !important; text-shadow: none; animation: none; }
+        .work-item p, .need-desc, .security-text { color: var(--muted); }
+        .needs-grid { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+        .need-card { padding: 1.15rem; color: var(--ink); }
+        .need-card:hover, .need-card.selected { background: #293a30; border-color: var(--accent); box-shadow: 0 0 0 2px rgba(183, 228, 161, 0.12); transform: translateY(-2px); }
+        .need-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+        .need-amount { color: var(--accent); text-shadow: none; }
+        .need-title { color: var(--ink); }
+        .custom-amount { padding: 1.25rem; }
+        .custom-amount h3 { color: var(--ink); }
+        .custom-amount input, .tool-input { color: var(--ink); background: var(--page); border: 1px solid var(--line); border-radius: 9px; font: inherit; animation: none; }
+        .custom-amount input:focus, .tool-input:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+        #paypal-container { max-width: 420px; min-height: 0; margin: 1rem auto; }
+        #payment-status { min-height: 1.5rem; margin: 0.75rem 0; color: var(--muted); text-align: center; }
+        .success { color: var(--accent); background: rgba(183, 228, 161, 0.08); border: 1px solid rgba(183, 228, 161, 0.35); }
+        .paypal-security { padding: 1.25rem; }
+        .paypal-security h3 { color: var(--ink) !important; }
+        .security-text { font-size: 0.9rem; }
+        .tool-box { padding: 1.35rem; transition: border-color 0.2s ease, transform 0.2s ease; }
+        .tool-box:hover { border-color: var(--accent); box-shadow: none; transform: translateY(-2px); }
+        .tool-btn { color: var(--accent-ink); background: var(--accent); border: 0; border-radius: 9px; font: inherit; font-weight: 700; }
+        .tool-btn:hover { background: #c9efb7; box-shadow: none; }
+        .tool-result { color: var(--ink); background: var(--page); border: 1px solid var(--line); }
+        footer { margin-top: 2rem; color: var(--muted); background: transparent; border-top: 1px solid var(--line); }
+        footer p { color: var(--muted); }
+        .discord-button { color: var(--ink); background: var(--panel-raised); border: 1px solid var(--line); border-radius: 999px; font: inherit; box-shadow: none; }
+        .discord-button span { color: var(--ink); text-shadow: none; }
+        .discord-button:hover { box-shadow: none; }
+        @media (max-width: 640px) {
+            header { padding: 4rem 1.25rem 2.5rem; }
+            nav { flex-wrap: wrap; justify-content: flex-start; }
+            nav a { padding: 0.45rem 0.65rem; font-size: 0.84rem; }
+            .container { padding: 1.25rem 1rem; }
+            .needs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .discord-button { right: 12px; bottom: 16px; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+        }
     </style>
     <!-- Dynamic favicon placeholder (will be updated by script to an animated spinning globe) -->
     <link id="dynamic-favicon" rel="icon" href="">
@@ -149,7 +214,7 @@
         </div>
         <p style="margin-bottom:1.5rem; animation:rgbCycle 7s infinite;">Connect with me directly on Discord!</p>
         <div style="background:rgba(0,0,0,0.8); padding:1rem; border:2px solid; border-radius:8px; margin-bottom:1.5rem; animation:rgbBorder 6s infinite;">
-            <div style="font-size:1.3rem; font-weight:bold; animation:rgbCycle 5s infinite; margin-bottom:0.5rem;" id="discord-username">ackleine</div>
+            <div style="font-size:1.3rem; font-weight:bold; animation:rgbCycle 5s infinite; margin-bottom:0.5rem;" id="discord-username">jayisproxied</div>
             <div style="display:flex; gap:8px; justify-content:center; align-items:center; margin-top:0.5rem;">
                 <button onclick="copyDiscord()" style="background:rgba(88,101,242,0.8); border:2px solid #5865f2; padding:0.5rem 1rem; border-radius:6px; cursor:pointer; font-family:'Courier New',monospace; font-weight:bold; color:#fff;">📋 Copy</button>
                 <button id="discord-more-btn" onclick="toggleDiscordSubmenu();event.stopPropagation()" style="background:rgba(0,38,38,0.9); border:2px solid #00ffff; padding:0.5rem 1rem; border-radius:6px; cursor:pointer; font-family:'Courier New',monospace; font-weight:bold; color:#00ffff;">⋯ More</button>
@@ -168,9 +233,9 @@
 
     <button class="discord-button" onclick="openDiscordPopup();event.stopPropagation()">
         <span class="mini-logo" aria-hidden="true">
-            <!-- Inline Discord SVG to avoid external loading/CORS and ensure filters apply reliably -->
-            <svg viewBox="0 0 71 55" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-                <path fill="#ffffff" d="M60.104 4.552A58.64 58.64 0 0 0 46.983.5a41.777 41.777 0 0 0-1.98 4.085 55.28 55.28 0 0 0-13.992 0A41.777 41.777 0 0 0 28.03.5 58.642 58.642 0 0 0 15.93 4.552C6.584 20.02 2.94 34.12 4.474 47.967c12.08 8.994 23.552 8.058 33.62 5.83 1.996-3.08 3.82-6.344 5.44-9.776 6.87.29 13.058.066 18.73-1.55-2.08-15.08-6.66-28.55-10.16-37.91zM23.31 37.65c-3.1 0-5.62-2.94-5.62-6.56 0-3.62 2.52-6.56 5.62-6.56 3.1 0 5.62 2.94 5.62 6.56 0 3.62-2.52 6.56-5.62 6.56zm24.38 0c-3.1 0-5.62-2.94-5.62-6.56 0-3.62 2.52-6.56 5.62-6.56 3.1 0 5.62 2.94 5.62 6.56 0 3.62-2.52 6.56-5.62 6.56z"/>
+            <!-- Inline Discord icon keeps the brand mark accurate without a remote image dependency. -->
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+                <path fill="currentColor" d="M20.317 4.3698a19.7913 19.7913 0 00-4.8851-1.5152.0741.0741 0 00-.0785.0371c-.211.3753-.4447.8648-.6083 1.2495-1.8447-.2762-3.68-.2762-5.4868 0-.1636-.3933-.4058-.8742-.6177-1.2495a.077.077 0 00-.0785-.037 19.7363 19.7363 0 00-4.8852 1.515.0699.0699 0 00-.0321.0277C.5334 9.0458-.319 13.5799.0992 18.0578a.0824.0824 0 00.0312.0561c2.0528 1.5076 4.0413 2.4228 5.9929 3.0294a.0777.0777 0 00.0842-.0276c.4616-.6304.8731-1.2952 1.226-1.9942a.076.076 0 00-.0416-.1057c-.6528-.2476-1.2743-.5495-1.8722-.8923a.077.077 0 01-.0076-.1277c.1258-.0943.2517-.1923.3718-.2914a.0743.0743 0 01.0776-.0105c3.9278 1.7933 8.18 1.7933 12.0614 0a.0739.0739 0 01.0785.0095c.1202.099.246.1981.3728.2924a.077.077 0 01-.0066.1276 12.2986 12.2986 0 01-1.873.8914.0766.0766 0 00-.0407.1067c.3604.698.7719 1.3628 1.225 1.9932a.076.076 0 00.0842.0286c1.961-.6067 3.9495-1.5219 6.0023-3.0294a.077.077 0 00.0313-.0552c.5004-5.177-.8382-9.6739-3.5485-13.6604a.061.061 0 00-.0312-.0286zM8.02 15.3312c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9555-2.4189 2.157-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.9555 2.4189-2.1569 2.4189zm7.9748 0c-1.1825 0-2.1569-1.0857-2.1569-2.419 0-1.3332.9554-2.4189 2.1569-2.4189 1.2108 0 2.1757 1.0952 2.1568 2.419 0 1.3332-.946 2.4189-2.1568 2.4189Z"/>
             </svg>
         </span>
         <span style="color:#00ffff;">Discord</span>
@@ -180,35 +245,33 @@
     <div id="main-content" class="hidden">
     <header>
         <div id="header-terminal">
-            <span id="header-text"></span><span class="header-cursor"></span>
+            <span id="header-text">Jarod Mowry</span><span class="header-cursor"></span>
         </div>
-        <p>Native American foster kid destroyed by disabilities - 14 years in foster care with no help</p>
-        <p style="margin-top: 0.5rem;">Abusive foster homes • Family who barely cares • Fighting to survive</p>
-        <p style="margin-top: 0.5rem;"><a href="https://www.linkedin.com/in/jarod-mowry-280046336/" target="_blank">🔗 LinkedIn Profile</a></p>
+        <p>IT professional · Independent developer · Open-source advocate</p>
+        <p style="margin-top: 0.5rem;">Living with disabilities and doing my best to build free, open-source software that helps people.</p>
+        <p style="margin-top: 1rem;"><a href="https://www.linkedin.com/in/jarod-mowry-280046336/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a></p>
     </header>
 
     <nav>
         <a href="#" class="nav-link active" onclick="showPage('home')">🏠 Home</a>
         <a href="#" class="nav-link" onclick="showPage('tools')">🔧 Network Tools</a>
         <a href="#" class="nav-link" onclick="showPage('upload')">📤 Photo Upload</a>
-        <a href="#" class="nav-link" onclick="showPage('location')">📍 my location</a>
+        <a href="#" class="nav-link" onclick="showPage('location')">📍 YWLA shelter</a>
     </nav>
     
     <div class="container">
         <div id="home-page" class="page active">
             <div class="section">
-                <h2>📖 My Story</h2>
+                <h2>About me</h2>
                 <div class="highlight-box">
-                    <h3>⚠️ The Reality</h3>
-                    <p><strong>Native American foster kid</strong> who spent <strong>14 years in the foster care system</strong> with absolutely no support. I endured abusive foster homes, was failed by a system that was supposed to protect me, and have a biological family who barely cares if I'm alive or dead.</p>
-                    <p style="margin-top: 1rem;">Now I'm facing homelessness while navigating disability challenges, trying to survive in a world that turned its back on me long ago.</p>
+                    <h3>Building through challenges</h3>
+                    <p>I've been approved for disability benefits. I'm doing my best to manage my health and keep creating useful, free and open-source software along the way.</p>
                 </div>
-                <p>My name is Jarod Mowry, and I'm reaching out during one of the most challenging times of my life. Despite building a career in technology and always being self-sufficient, life threw me a curveball I couldn't prepare for.</p>
-                <p>I was placed in foster care as a child and spent 14 years bouncing between homes - many of them abusive. The system failed me. My biological family failed me. I learned early that I could only count on myself.</p>
-                <p>I pushed through, got into IT, and built a career despite everything. But now, disabilities have caught up with me, and I'm unable to work while waiting for disability approval. I'm currently experiencing homelessness, attending medical appointments and therapy sessions, trying to survive one day at a time.</p>
+                <p>I'm Jarod Mowry, an IT support analyst and technician with experience in healthcare support, network troubleshooting, and ISP field work. I care about making technology more approachable and sharing tools that are useful to others.</p>
+                <p>Disability has made work and daily life more difficult. I continue to work on projects when I can, and I want the software I create to remain free and open source for everyone.</p>
                 
                 <div class="work-history">
-                    <h3 style="color: #00cccc; margin-bottom: 1rem;">Professional Background</h3>
+                    <h3 style="color: #00cccc; margin-bottom: 1rem;">Professional background</h3>
                     <div class="work-item">
                         <h4>🖥️ IT Support Analyst - South East Health</h4>
                         <p>Technical support and system maintenance in healthcare environment</p>
@@ -225,40 +288,40 @@
             </div>
 
             <div class="section">
-                <h2>💚 How You Can Help</h2>
-                <p style="text-align: center;">I'm not asking for large amounts. Every bit helps me maintain the essentials and survive.</p>
+                <h2>Support my work</h2>
+                <p style="text-align: center;">If you are able, an optional contribution can help with everyday needs while I keep working toward accessible, free and open-source software. There is no purchase required, and my software will remain free.</p>
                 <div class="needs-grid">
-                    <div class="need-card" onclick="selectAmount(35)">
+                    <div class="need-card" role="button" tabindex="0" aria-pressed="false" onclick="selectAmount(35, this)" onkeydown="selectAmountOnKey(event, 35, this)">
                         <div class="need-icon">📱</div>
                         <div class="need-amount">$35</div>
                         <div class="need-title">Phone Bill</div>
                         <div class="need-desc">Stay connected for appointments & disability updates</div>
                     </div>
-                    <div class="need-card" onclick="selectAmount(20)">
+                    <div class="need-card" role="button" tabindex="0" aria-pressed="false" onclick="selectAmount(20, this)" onkeydown="selectAmountOnKey(event, 20, this)">
                         <div class="need-icon">🚌</div>
                         <div class="need-amount">$20</div>
                         <div class="need-title">Bus Tokens</div>
                         <div class="need-desc">Transportation to appointments</div>
                     </div>
-                    <div class="need-card" onclick="selectAmount(50)">
+                    <div class="need-card" role="button" tabindex="0" aria-pressed="false" onclick="selectAmount(50, this)" onkeydown="selectAmountOnKey(event, 50, this)">
                         <div class="need-icon">🧥</div>
                         <div class="need-amount">$50</div>
                         <div class="need-title">Winter Clothing</div>
                         <div class="need-desc">Warm coat & thermal layers</div>
                     </div>
-                    <div class="need-card" onclick="selectAmount(15)">
+                    <div class="need-card" role="button" tabindex="0" aria-pressed="false" onclick="selectAmount(15, this)" onkeydown="selectAmountOnKey(event, 15, this)">
                         <div class="need-icon">🍔</div>
                         <div class="need-amount">$15</div>
                         <div class="need-title">Meals</div>
                         <div class="need-desc">Hot meals for a few days</div>
                     </div>
-                    <div class="need-card" onclick="selectAmount(25)">
+                    <div class="need-card" role="button" tabindex="0" aria-pressed="false" onclick="selectAmount(25, this)" onkeydown="selectAmountOnKey(event, 25, this)">
                         <div class="need-icon">🧴</div>
                         <div class="need-amount">$25</div>
                         <div class="need-title">Hygiene</div>
                         <div class="need-desc">Basic necessities</div>
                     </div>
-                    <div class="need-card" onclick="selectAmount(10)">
+                    <div class="need-card" role="button" tabindex="0" aria-pressed="false" onclick="selectAmount(10, this)" onkeydown="selectAmountOnKey(event, 10, this)">
                         <div class="need-icon">💊</div>
                         <div class="need-amount">$10</div>
                         <div class="need-title">Medication</div>
@@ -269,40 +332,37 @@
                 <div class="custom-amount">
                     <h3>Or Enter Custom Amount</h3>
                     <span style="font-size: 1.5rem;">$</span>
-                    <input type="number" id="customAmount" placeholder="0.00" min="1" step="0.01" oninput="handleCustomAmount()">
+                    <input type="number" id="customAmount" placeholder="0.00" min="1" step="0.01" oninput="handleCustomAmount()" aria-label="Custom contribution amount in US dollars">
                 </div>
 
                 <div id="paypal-container"></div>
+                <p id="payment-status" role="status" aria-live="polite">Choose an amount to continue to PayPal.</p>
                 <div id="success" class="success">
-                    <h3>🙏 Thank You!</h3>
-                    <p>Your kindness means everything to me.</p>
+                    <h3>Thank you for supporting my work.</h3>
+                    <p>Your contribution has been completed through PayPal.</p>
                 </div>
 
                 <div class="paypal-security">
-                    <h3 style="color: #00ffff; margin-bottom: 1rem;">🔒 Secure Payment</h3>
+                    <h3 style="color: #00ffff; margin-bottom: 1rem;">Pay securely with PayPal</h3>
                     <div class="security-badges">
                         <img src="https://www.paypalobjects.com/webstatic/en_US/i/buttons/PP_logo_h_100x26.png" alt="PayPal">
                         <div style="color: #00ffff; font-size: 2rem;">🔐</div>
                         <div style="color: #00ffff; font-size: 2rem;">✓</div>
                     </div>
                     <div class="security-text">
-                        <p>✓ Powered by PayPal - Your payment information is encrypted and secure</p>
-                        <p>✓ No account required - Pay with credit/debit card or PayPal balance</p>
-                        <p>✓ 100% secure checkout - PayPal Purchase Protection</p>
-                        <p>✓ Direct support - Every dollar goes directly to helping me survive</p>
+                        <p>Checkout is handled by PayPal. Review the amount there before confirming your contribution.</p>
+                        <p>Contributions support my personal needs and my ability to keep creating free, open-source software.</p>
                     </div>
                 </div>
             </div>
 
             <div class="section">
-                <h2>📋 What I'm Doing Now</h2>
+                <h2>What I'm working on</h2>
                 <ul>
                     <li>Attending medical appointments and therapy sessions</li>
-                    <li>Working through disability application process</li>
                     <li>Following treatment plans</li>
-                    <li>Trying to find safe shelter each night</li>
-                    <li>Staying positive despite overwhelming challenges</li>
-                    <li>Seeking available resources and support</li>
+                    <li>Building practical tools and sharing them as free, open-source software</li>
+                    <li>Managing health needs while continuing my software projects</li>
                 </ul>
             </div>
 
@@ -372,10 +432,10 @@
         </div>
         <div id="location-page" class="page">
             <div class="section">
-                <h2>📍 My Location</h2>
-                <p>Find "Helping Hands of Springfield" and get directions from your device.</p>
+                <h2>📍 YWLA homeless shelter</h2>
+                <p>Find the YWLA homeless shelter in Chicago, Illinois and get directions from your device.</p>
                 <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
-                    <button id="openMapsBtn" class="tool-btn">Open Target in Google Maps</button>
+                    <button id="openMapsBtn" class="tool-btn">Open shelter in Google Maps</button>
                 </div>
                 <div id="helping-info" class="tool-result" style="display:block; margin-top:12px; color:#00ffff;"></div>
                 <div id="il-art" class="glitch-box" style="height:420px; margin-top:12px; border:2px solid #00ffff; border-radius:8px; background:rgba(0,0,0,0.25); overflow:hidden;"></div>
@@ -386,13 +446,13 @@
     </div>
 
     <footer>
-        <p>&copy; 2024 Jarod Mowry - Thank you for your support</p>
-        <p style="margin-top: 0.5rem;">🙏 Every act of kindness brings hope</p>
+        <p>&copy; 2026 Jarod Mowry</p>
+        <p style="margin-top: 0.5rem;">Thanks for being here and supporting free, open-source software.</p>
     </footer>
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-    <script src="https://www.paypal.com/sdk/js?client-id=AShHA7LRHXBp7nwEXq8M4l4LOGXPl2Ht9Ynrm5S_tOvtjTZHBXYrb6qaSNJqj-DuUpuQ1uAwT4syT_TQ&currency=USD"></script>
+    <script src="https://www.paypal.com/sdk/js?client-id=AShHA7LRHXBp7nwEXq8M4l4LOGXPl2Ht9Ynrm5S_tOvtjTZHBXYrb6qaSNJqj-DuUpuQ1uAwT4syT_TQ&currency=USD&intent=capture&components=buttons"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/exif-js/2.3.0/exif.min.js"></script>
     <script>
     // Simple bouncing ball art for #il-art
@@ -636,14 +696,9 @@ function finishLoading(){
     }catch(err){ console.error('finishLoading failed', err); }
 }
 
-window.onload=function(){
-    try{ init3D(); }catch(e){ console.warn('init3D early init failed', e); }
-    try{ setDiscordUIEnabled(false); }catch(e){}
-    setTimeout(function(){ try{ typ() }catch(e){ console.error(e); finishLoading(); } },500);
-    // safety fallback: if the loader hangs, force show content after 6s
-    setTimeout(function(){ if(!rdy) { console.warn('Loader timeout — forcing show'); finishLoading(); } }, 6000);
-};
-setTimeout(typeHeader,1000);
+window.addEventListener('load', function(){
+    finishLoading();
+});
 
 // music controls removed
 
@@ -789,47 +844,112 @@ function copyToClipboard(text){
     });
 }
 
-function selectAmount(a){
-    sel=a;
-    var c=document.querySelectorAll(".need-card");
-    for(var i=0;i<c.length;i++)c[i].classList.remove("selected");
-    event.target.closest(".need-card").classList.add("selected");
+function selectAmount(amount, card){
+    sel=Number(amount);
+    var cards=document.querySelectorAll(".need-card");
+    for(var i=0;i<cards.length;i++){
+        cards[i].classList.remove("selected");
+        cards[i].setAttribute("aria-pressed","false");
+    }
+    if(card){
+        card.classList.add("selected");
+        card.setAttribute("aria-pressed","true");
+    }
     document.getElementById("customAmount").value="";
     showPP();
 }
 
+function selectAmountOnKey(event, amount, card){
+    if(event.key==="Enter" || event.key===" "){
+        event.preventDefault();
+        selectAmount(amount,card);
+    }
+}
+
 function handleCustomAmount(){
-    var v=parseFloat(document.getElementById("customAmount").value)||0;
+    var input=document.getElementById("customAmount");
+    var v=parseFloat(input.value)||0;
     sel=v;
     var c=document.querySelectorAll(".need-card");
-    for(var i=0;i<c.length;i++)c[i].classList.remove("selected");
-    if(v>0)showPP();
+    for(var i=0;i<c.length;i++){
+        c[i].classList.remove("selected");
+        c[i].setAttribute("aria-pressed","false");
+    }
+    if(v>=1 && input.checkValidity())showPP();
+    else{
+        var container=document.getElementById("paypal-container");
+        container.innerHTML="";
+        document.getElementById("payment-status").textContent="Enter a contribution of at least $1.00 to continue.";
+    }
 }
 
 function showPP(){
     var c=document.getElementById("paypal-container");
     c.innerHTML="";
-    if(sel<=0){c.innerHTML='<p style="text-align:center;color:#0cc;padding:2rem">Select amount above</p>';return}
-    if(typeof paypal==="undefined"){c.innerHTML='<p style="text-align:center;color:#f33">PayPal loading...</p>';return}
-    paypal.Buttons({
-        createOrder:function(d,a){return a.order.create({purchase_units:[{amount:{value:sel.toFixed(2)}}]})},
-        onApprove:function(d,a){return a.order.capture().then(function(){document.getElementById("success").style.display="block"})},
-        onError:function(e){alert("Payment error")}
-    }).render("#paypal-container");
+    var status=document.getElementById("payment-status");
+    var amount=Number(sel);
+    document.getElementById("success").style.display="none";
+    if(!Number.isFinite(amount) || amount<1){
+        status.textContent="Enter a contribution of at least $1.00 to continue.";
+        return;
+    }
+    if(typeof paypal==="undefined" || !paypal.Buttons){
+        status.textContent="PayPal could not be loaded. Check your connection and try again.";
+        return;
+    }
+    status.textContent="Continue to PayPal to review and confirm your contribution.";
+    try{
+        paypal.Buttons({
+            createOrder:function(data,actions){
+                return actions.order.create({
+                    purchase_units:[{
+                        description:"Optional support for Jarod's personal needs and free open-source software",
+                        amount:{currency_code:"USD",value:amount.toFixed(2)}
+                    }]
+                });
+            },
+            onApprove:function(data,actions){
+                status.textContent="Processing your contribution securely with PayPal...";
+                return actions.order.capture().then(function(details){
+                    var capture=details && details.purchase_units && details.purchase_units[0] &&
+                        details.purchase_units[0].payments && details.purchase_units[0].payments.captures &&
+                        details.purchase_units[0].payments.captures[0];
+                    if(!capture || capture.status!=="COMPLETED"){
+                        throw new Error("PayPal did not confirm the contribution.");
+                    }
+                    document.getElementById("success").style.display="block";
+                    status.textContent="PayPal confirmed your contribution. Thank you!";
+                });
+            },
+            onCancel:function(){
+                status.textContent="Checkout was cancelled. No contribution was completed.";
+            },
+            onError:function(error){
+                console.error("PayPal checkout failed",error);
+                status.textContent="PayPal couldn't complete checkout. Please try again or contact me if the issue continues.";
+            }
+        }).render("#paypal-container").catch(function(error){
+            console.error("PayPal buttons could not be rendered",error);
+            status.textContent="PayPal checkout couldn't be loaded. Please refresh the page and try again.";
+        });
+    }catch(error){
+        console.error("PayPal buttons could not be rendered",error);
+        status.textContent="PayPal checkout couldn't be loaded. Please refresh the page and try again.";
+    }
 }
     </script>
 
-    <!-- Helping Hands / Maps: uses Google Maps Places + Directions -->
+    <!-- Shelter location uses Google Maps Places + Directions. -->
     <script>
     // Edit this query to change the target place in future
-    const TARGET_PLACE_QUERY = 'Helping Hands of Springfield IL';
-    const SPRINGFIELD_CENTER = {lat:39.7817, lng:-89.6501};
+    const TARGET_PLACE_QUERY = 'YWLA homeless shelter Chicago Illinois';
+    const CHICAGO_CENTER = {lat:41.8781, lng:-87.6298};
 
     var hhMap, hhPlaces, hhDirectionsService, hhDirectionsRenderer, targetMarker, hhInfoWindow;
 
     function initHelpingHandsMap(){
         try{
-            hhMap = new google.maps.Map(document.getElementById('hh-map'), {center: SPRINGFIELD_CENTER, zoom: 13, streetViewControl:false});
+            hhMap = new google.maps.Map(document.getElementById('hh-map'), {center: CHICAGO_CENTER, zoom: 13, streetViewControl:false});
             hhPlaces = new google.maps.places.PlacesService(hhMap);
             hhDirectionsService = new google.maps.DirectionsService();
             hhDirectionsRenderer = new google.maps.DirectionsRenderer({map: hhMap});
@@ -844,12 +964,12 @@ function showPP(){
         if(!hhPlaces){
             // If PlacesService isn't available, fall back to opening a Google Maps search.
             info.innerHTML = '<span style="color:#ff0">Places service unavailable — opening Google Maps search...</span>';
-            var urlFallback = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(TARGET_PLACE_QUERY + ' ' + SPRINGFIELD_CENTER.lat + ',' + SPRINGFIELD_CENTER.lng);
+            var urlFallback = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(TARGET_PLACE_QUERY + ' ' + CHICAGO_CENTER.lat + ',' + CHICAGO_CENTER.lng);
             window.open(urlFallback, '_blank');
             return;
         }
 
-        info.innerHTML = '<span style="color:#ff0">Searching for Helping Hands...</span>';
+        info.innerHTML = '<span style="color:#ff0">Searching for the YWLA homeless shelter in Chicago...</span>';
         // Request photos and place_id so we can display an image when available.
         hhPlaces.findPlaceFromQuery({query: TARGET_PLACE_QUERY, fields: ['name','geometry','formatted_address','photos','place_id']}, function(results, status){
             if(status === google.maps.places.PlacesServiceStatus.OK && results && results.length){
@@ -882,8 +1002,8 @@ function showPP(){
                 }
             } else {
                 // If no place found, open Google Maps search as a fallback so user still reaches the place listing.
-                info.innerHTML = '<span style="color:#f33">Could not find Helping Hands via Places: '+status+' — opening Google Maps search...</span>';
-                var searchUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(TARGET_PLACE_QUERY + ' ' + SPRINGFIELD_CENTER.lat + ',' + SPRINGFIELD_CENTER.lng);
+                info.innerHTML = '<span style="color:#f33">Could not find the YWLA homeless shelter via Places: '+status+' — opening Google Maps search...</span>';
+                var searchUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(TARGET_PLACE_QUERY + ' ' + CHICAGO_CENTER.lat + ',' + CHICAGO_CENTER.lng);
                 window.open(searchUrl, '_blank');
             }
         });
@@ -927,7 +1047,7 @@ function showPP(){
                     window.open(url, '_blank');
                 } else {
                     // If still no targetMarker, open a general Maps search for the query
-                    var urlFallback = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(TARGET_PLACE_QUERY + ' ' + SPRINGFIELD_CENTER.lat + ',' + SPRINGFIELD_CENTER.lng);
+                    var urlFallback = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(TARGET_PLACE_QUERY + ' ' + CHICAGO_CENTER.lat + ',' + CHICAGO_CENTER.lng);
                     window.open(urlFallback, '_blank');
                 }
             }, 1200);
