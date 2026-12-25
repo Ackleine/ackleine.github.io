@@ -198,6 +198,32 @@
     <link id="dynamic-favicon" rel="icon" href="">
 </head>
 <body>
+<div id="intro">
+<style>
+#intro{position:fixed;inset:0;z-index:2000;display:flex;align-items:center;justify-content:center;background:#07120c;color:#7bf59a;font:clamp(1.4rem,7vw,2.6rem) ui-monospace,Menlo,Consolas,monospace;cursor:pointer;animation:introOut .5s 4s forwards}
+@keyframes introOut{to{opacity:0;visibility:hidden}}
+#intro i{font-style:normal;white-space:pre;display:inline-block;width:0;overflow:hidden;vertical-align:bottom;animation:key 0s forwards}
+@keyframes key{to{width:1ch}}
+#intro i.d{position:relative;overflow:visible;visibility:hidden;animation:key 0s 1.6s forwards,show 0s 1.6s forwards}
+@keyframes show{to{visibility:visible}}
+#intro svg{position:absolute;left:-.1em;top:-.45em;width:1.05em;opacity:0;animation:hat .6s 1.8s cubic-bezier(.3,1.5,.5,1) forwards}
+@keyframes hat{from{opacity:0;transform:translateY(-3em)}to{opacity:1;transform:none}}
+#intro b{animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#intro small{position:absolute;bottom:2rem;font-size:.85rem;opacity:.7}
+@media (prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+<div role="img" aria-label="hello world">$&nbsp;<i style="animation-delay:0.30s">h</i><i style="animation-delay:0.43s">e</i><i style="animation-delay:0.56s">l</i><i style="animation-delay:0.69s">l</i><i style="animation-delay:0.82s">o</i><i style="animation-delay:0.95s"> </i><i style="animation-delay:1.08s">w</i><i style="animation-delay:1.21s">o</i><i style="animation-delay:1.34s">r</i><i style="animation-delay:1.47s">l</i><i class="d">d<svg viewBox="0 0 40 32"><path d="M6 24C10 6 24 0 34 8L37 18 28 13 32 24Z" fill="#e3263a"/><rect x="3" y="22" width="33" height="8" rx="4" fill="#fff"/><circle cx="36" cy="19" r="4" fill="#fff"/></svg></i><b>█</b></div>
+<small>Tap to skip</small>
+</div>
+<script>
+(function(){
+    var box=document.getElementById("intro"),d=new Date();
+    box.onclick=function(){box.remove();};
+    if(!(d.getMonth()===11||(d.getMonth()===0&&d.getDate()<=6)))box.querySelector("svg").remove();
+})();
+</script>
+
     <canvas id="three-bg"></canvas>
     
     <div id="loading-screen">
@@ -251,16 +277,98 @@
         <p style="margin-top: 0.5rem;">Living with disabilities and doing my best to build free, open-source software that helps people.</p>
         <p style="margin-top: 1rem;"><a href="https://www.linkedin.com/in/jarod-mowry-280046336/" target="_blank" rel="noopener noreferrer">Connect on LinkedIn ↗</a></p>
     </header>
+    <div id="holiday" hidden>
+        <div class="lights" aria-hidden="true"></div>
+        <p>Happy holidays, and best wishes for the new year! 🎄</p>
+    </div>
 
     <nav>
-        <a href="#" class="nav-link active" onclick="showPage('home')">🏠 Home</a>
-        <a href="#" class="nav-link" onclick="showPage('tools')">🔧 Network Tools</a>
-        <a href="#" class="nav-link" onclick="showPage('upload')">📤 Photo Upload</a>
-        <a href="#" class="nav-link" onclick="showPage('location')">📍 YWLA shelter</a>
+        <a href="#home-page" class="nav-link active" onclick="showPage('home')">🏠 Home</a>
+        <a href="#tools-page" class="nav-link" onclick="showPage('tools')">🔧 Network Tools</a>
+        <a href="#upload-page" class="nav-link" onclick="showPage('upload')">📤 Photo Upload</a>
+        <a href="#location-page" class="nav-link" onclick="showPage('location')">📍 Chicago, Illinois</a>
     </nav>
     
-    <div class="container">
-        <div id="home-page" class="page active">
+    <noscript><style>
+.page{display:none}.page:target,#home-page{display:block}.page:target~#home-page{display:none}#home-page:target{display:block}
+#holiday{display:block !important}
+#paypal-container,#payment-status,#openMapsBtn,#helping-info{display:none}
+.ns-flake{position:fixed;top:-30px;z-index:999;pointer-events:none;color:#fff;animation:nsfall linear infinite}
+@keyframes nsfall{to{transform:translateY(110vh)}}
+.ns-world{position:fixed;top:30%;left:50%;margin-left:-110px;font-size:220px;line-height:220px;width:220px;opacity:.15;pointer-events:none;animation:nsspin 30s linear infinite}
+@keyframes nsspin{to{transform:rotate(360deg)}}
+#il-art{position:relative}
+#il-art:after{content:"";position:absolute;left:50%;top:30px;width:60px;height:60px;margin-left:-30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#00ffff 35%,#006666);animation:nsball .8s ease-in infinite alternate}
+@keyframes nsball{to{transform:translateY(300px)}}
+</style><span class="ns-world">🌍</span><span class="ns-flake" style="left:4%;animation-duration:9s;animation-delay:-0s">❄</span><span class="ns-flake" style="left:15%;animation-duration:11s;animation-delay:-2s">❄</span><span class="ns-flake" style="left:26%;animation-duration:13s;animation-delay:-4s">❄</span><span class="ns-flake" style="left:37%;animation-duration:15s;animation-delay:-6s">❄</span><span class="ns-flake" style="left:48%;animation-duration:9s;animation-delay:-8s">❄</span><span class="ns-flake" style="left:59%;animation-duration:11s;animation-delay:-10s">❄</span><span class="ns-flake" style="left:70%;animation-duration:13s;animation-delay:-12s">❄</span><span class="ns-flake" style="left:81%;animation-duration:15s;animation-delay:-14s">❄</span><span class="ns-flake" style="left:92%;animation-duration:9s;animation-delay:-16s">❄</span><p style="text-align:center;padding:1rem">To donate or use the tools, open the live site in Chrome or Samsung Internet.</p></noscript>
+<div class="container">
+        <div id="tools-page" class="page">
+            <div class="section">
+                <h2>🔧 Network & Image Tools</h2>
+                <p>Professional IT diagnostic and forensic tools I've used throughout my career</p>
+                <div class="tool-grid">
+                                <div class="tool-box glitch-box">
+                        <h3>🌐 IP Lookup</h3>
+                        <input type="text" id="ipInput" placeholder="e.g., 8.8.8.8" class="tool-input">
+                        <button class="tool-btn" onclick="lookupIP()">LOOKUP IP</button>
+                        <div id="ipResult" class="tool-result"></div>
+                    </div>
+                    <div class="tool-box glitch-box">
+                        <h3>🔍 MAC Lookup</h3>
+                        <input type="text" id="macInput" placeholder="e.g., 00:1A:2B:3C:4D:5E" class="tool-input">
+                        <button class="tool-btn" onclick="lookupMAC()">LOOKUP MAC</button>
+                        <div id="macResult" class="tool-result"></div>
+                    </div>
+                    <div class="tool-box glitch-box">
+                        <h3>⚡ My IP Info</h3>
+                        <button class="tool-btn" onclick="getMyIP()">GET MY IP</button>
+                        <div id="myipResult" class="tool-result"></div>
+                    </div>
+                    <div class="tool-box glitch-box">
+                        <h3>🌍 Domain Lookup</h3>
+                        <input type="text" id="domainInput" placeholder="e.g., google.com" class="tool-input">
+                        <button class="tool-btn" onclick="lookupDomain()">LOOKUP DOMAIN</button>
+                        <div id="domainResult" class="tool-result"></div>
+                    </div>
+                    <div class="tool-box glitch-box">
+                        <h3>📸 EXIF Data Viewer</h3>
+                        <input type="file" id="exifInput" accept="image/*" class="tool-input" onchange="readEXIF()" style="padding: 0.5rem;">
+                        <img id="exifPreview" class="exif-preview">
+                        <div id="exifResult" class="tool-result"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="upload-page" class="page">
+            <div class="section">
+                <h2>📤 Photo Upload</h2>
+                <p>Upload and share your photos using Imgur API</p>
+                <div class="tool-box" style="max-width: 600px; margin: 2rem auto;">
+                    <h3>📷 Upload Image</h3>
+                    <input type="file" id="uploadInput" accept="image/*" class="tool-input" style="padding: 0.5rem;">
+                    <button class="tool-btn" onclick="uploadImage()">UPLOAD TO IMGUR</button>
+                    <div id="uploadPreview" style="margin-top: 1rem; text-align: center;">
+                        <img id="previewImg" style="max-width: 100%; max-height: 300px; display: none; border: 2px solid #00ffff; border-radius: 8px; margin: 1rem 0;">
+                    </div>
+                    <div id="uploadResult" class="tool-result"></div>
+                </div>
+            </div>
+        </div>
+        <div id="location-page" class="page">
+            <div class="section">
+                <h2>📍 Chicago, Illinois</h2>
+                <p><a href="https://www.google.com/maps/search/?api=1&query=Zahav+of+Berwyn%2C+3601+S+Harlem+Ave%2C+Berwyn%2C+IL+60402" target="_blank" rel="noopener noreferrer">Zahav of Berwyn nursing home</a>, 3601 S Harlem Ave, Berwyn, IL 60402</p>
+                <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
+                    <button id="openMapsBtn" class="tool-btn">Open in Google Maps</button>
+                </div>
+                <div id="helping-info" class="tool-result" style="display:block; margin-top:12px; color:#00ffff;"></div>
+                <div id="il-art" class="glitch-box" style="height:420px; margin-top:12px; border:2px solid #00ffff; border-radius:8px; background:rgba(0,0,0,0.25); overflow:hidden;"></div>
+                <div id="hh-map" style="height:420px; margin-top:12px; border:2px solid #00ffff; border-radius:8px; display:none;"></div>
+            </div>
+        </div>
+
+    <div id="home-page" class="page active">
             <div class="section">
                 <h2>About me</h2>
                 <div class="highlight-box">
@@ -335,6 +443,7 @@
                     <input type="number" id="customAmount" placeholder="0.00" min="1" step="0.01" oninput="handleCustomAmount()" aria-label="Custom contribution amount in US dollars">
                 </div>
 
+                <noscript><p style="text-align:center">This viewer can’t run PayPal checkout. Open the live site in Chrome or Samsung Internet to donate this amount.</p></noscript>
                 <div id="paypal-container"></div>
                 <p id="payment-status" role="status" aria-live="polite">Choose an amount to continue to PayPal.</p>
                 <div id="success" class="success">
@@ -345,7 +454,7 @@
                 <div class="paypal-security">
                     <h3 style="color: #00ffff; margin-bottom: 1rem;">Pay securely with PayPal</h3>
                     <div class="security-badges">
-                        <img src="https://www.paypalobjects.com/webstatic/en_US/i/buttons/PP_logo_h_100x26.png" alt="PayPal">
+                        <strong style="font-size:1.8rem;color:#fff">PayPal</strong>
                         <div style="color: #00ffff; font-size: 2rem;">🔐</div>
                         <div style="color: #00ffff; font-size: 2rem;">✓</div>
                     </div>
@@ -377,73 +486,7 @@
             </div>
         </div>
 
-        <div id="tools-page" class="page">
-            <div class="section">
-                <h2>🔧 Network & Image Tools</h2>
-                <p>Professional IT diagnostic and forensic tools I've used throughout my career</p>
-                <div class="tool-grid">
-                                <div class="tool-box glitch-box">
-                        <h3>🌐 IP Lookup</h3>
-                        <input type="text" id="ipInput" placeholder="e.g., 8.8.8.8" class="tool-input">
-                        <button class="tool-btn" onclick="lookupIP()">LOOKUP IP</button>
-                        <div id="ipResult" class="tool-result"></div>
-                    </div>
-                    <div class="tool-box glitch-box">
-                        <h3>🔍 MAC Lookup</h3>
-                        <input type="text" id="macInput" placeholder="e.g., 00:1A:2B:3C:4D:5E" class="tool-input">
-                        <button class="tool-btn" onclick="lookupMAC()">LOOKUP MAC</button>
-                        <div id="macResult" class="tool-result"></div>
-                    </div>
-                    <div class="tool-box glitch-box">
-                        <h3>⚡ My IP Info</h3>
-                        <button class="tool-btn" onclick="getMyIP()">GET MY IP</button>
-                        <div id="myipResult" class="tool-result"></div>
-                    </div>
-                    <div class="tool-box glitch-box">
-                        <h3>🌍 Domain Lookup</h3>
-                        <input type="text" id="domainInput" placeholder="e.g., google.com" class="tool-input">
-                        <button class="tool-btn" onclick="lookupDomain()">LOOKUP DOMAIN</button>
-                        <div id="domainResult" class="tool-result"></div>
-                    </div>
-                    <div class="tool-box glitch-box">
-                        <h3>📸 EXIF Data Viewer</h3>
-                        <input type="file" id="exifInput" accept="image/*" class="tool-input" onchange="readEXIF()" style="padding: 0.5rem;">
-                        <img id="exifPreview" class="exif-preview">
-                        <div id="exifResult" class="tool-result"></div>
-                    </div>
-                </div>
-            </div>
         </div>
-
-        <div id="upload-page" class="page">
-            <div class="section">
-                <h2>📤 Photo Upload</h2>
-                <p>Upload and share your photos using Imgur API</p>
-                <div class="tool-box" style="max-width: 600px; margin: 2rem auto;">
-                    <h3>📷 Upload Image</h3>
-                    <input type="file" id="uploadInput" accept="image/*" class="tool-input" style="padding: 0.5rem;">
-                    <button class="tool-btn" onclick="uploadImage()">UPLOAD TO IMGUR</button>
-                    <div id="uploadPreview" style="margin-top: 1rem; text-align: center;">
-                        <img id="previewImg" style="max-width: 100%; max-height: 300px; display: none; border: 2px solid #00ffff; border-radius: 8px; margin: 1rem 0;">
-                    </div>
-                    <div id="uploadResult" class="tool-result"></div>
-                </div>
-            </div>
-        </div>
-        <div id="location-page" class="page">
-            <div class="section">
-                <h2>📍 YWLA homeless shelter</h2>
-                <p>Find the YWLA homeless shelter in Chicago, Illinois and get directions from your device.</p>
-                <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap;">
-                    <button id="openMapsBtn" class="tool-btn">Open shelter in Google Maps</button>
-                </div>
-                <div id="helping-info" class="tool-result" style="display:block; margin-top:12px; color:#00ffff;"></div>
-                <div id="il-art" class="glitch-box" style="height:420px; margin-top:12px; border:2px solid #00ffff; border-radius:8px; background:rgba(0,0,0,0.25); overflow:hidden;"></div>
-                <div id="hh-map" style="height:420px; margin-top:12px; border:2px solid #00ffff; border-radius:8px; display:none;"></div>
-            </div>
-        </div>
-
-    </div>
 
     <footer>
         <p>&copy; 2026 Jarod Mowry</p>
@@ -878,14 +921,16 @@ function handleCustomAmount(){
     if(v>=1 && input.checkValidity())showPP();
     else{
         var container=document.getElementById("paypal-container");
-        container.innerHTML="";
+        container.style.display="none";
         document.getElementById("payment-status").textContent="Enter a contribution of at least $1.00 to continue.";
     }
 }
 
+var ppRendered=false;
+
 function showPP(){
     var c=document.getElementById("paypal-container");
-    c.innerHTML="";
+    c.style.display="none";
     var status=document.getElementById("payment-status");
     var amount=Number(sel);
     document.getElementById("success").style.display="none";
@@ -897,14 +942,18 @@ function showPP(){
         status.textContent="PayPal could not be loaded. Check your connection and try again.";
         return;
     }
+    c.style.display="";
     status.textContent="Continue to PayPal to review and confirm your contribution.";
+    // Render the button once; createOrder reads the current amount at click time.
+    if(ppRendered)return;
+    ppRendered=true;
     try{
         paypal.Buttons({
             createOrder:function(data,actions){
                 return actions.order.create({
                     purchase_units:[{
                         description:"Optional support for Jarod's personal needs and free open-source software",
-                        amount:{currency_code:"USD",value:amount.toFixed(2)}
+                        amount:{currency_code:"USD",value:Number(sel).toFixed(2)}
                     }]
                 });
             },
@@ -929,20 +978,22 @@ function showPP(){
                 status.textContent="PayPal couldn't complete checkout. Please try again or contact me if the issue continues.";
             }
         }).render("#paypal-container").catch(function(error){
+            ppRendered=false;
             console.error("PayPal buttons could not be rendered",error);
             status.textContent="PayPal checkout couldn't be loaded. Please refresh the page and try again.";
         });
     }catch(error){
+        ppRendered=false;
         console.error("PayPal buttons could not be rendered",error);
         status.textContent="PayPal checkout couldn't be loaded. Please refresh the page and try again.";
     }
 }
     </script>
 
-    <!-- Shelter location uses Google Maps Places + Directions. -->
+    <!-- Location tab uses Google Maps Places + Directions. -->
     <script>
     // Edit this query to change the target place in future
-    const TARGET_PLACE_QUERY = 'YWLA homeless shelter Chicago Illinois';
+    const TARGET_PLACE_QUERY = 'Zahav of Berwyn, 3601 S Harlem Ave, Berwyn, IL 60402';
     const CHICAGO_CENTER = {lat:41.8781, lng:-87.6298};
 
     var hhMap, hhPlaces, hhDirectionsService, hhDirectionsRenderer, targetMarker, hhInfoWindow;
@@ -964,12 +1015,12 @@ function showPP(){
         if(!hhPlaces){
             // If PlacesService isn't available, fall back to opening a Google Maps search.
             info.innerHTML = '<span style="color:#ff0">Places service unavailable — opening Google Maps search...</span>';
-            var urlFallback = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(TARGET_PLACE_QUERY + ' ' + CHICAGO_CENTER.lat + ',' + CHICAGO_CENTER.lng);
+            var urlFallback = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(TARGET_PLACE_QUERY);
             window.open(urlFallback, '_blank');
             return;
         }
 
-        info.innerHTML = '<span style="color:#ff0">Searching for the YWLA homeless shelter in Chicago...</span>';
+        info.innerHTML = '<span style="color:#ff0">Searching for Zahav of Berwyn...</span>';
         // Request photos and place_id so we can display an image when available.
         hhPlaces.findPlaceFromQuery({query: TARGET_PLACE_QUERY, fields: ['name','geometry','formatted_address','photos','place_id']}, function(results, status){
             if(status === google.maps.places.PlacesServiceStatus.OK && results && results.length){
@@ -1002,8 +1053,8 @@ function showPP(){
                 }
             } else {
                 // If no place found, open Google Maps search as a fallback so user still reaches the place listing.
-                info.innerHTML = '<span style="color:#f33">Could not find the YWLA homeless shelter via Places: '+status+' — opening Google Maps search...</span>';
-                var searchUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(TARGET_PLACE_QUERY + ' ' + CHICAGO_CENTER.lat + ',' + CHICAGO_CENTER.lng);
+                info.innerHTML = '<span style="color:#f33">Could not find Zahav of Berwyn via Places: '+status+' — opening Google Maps search...</span>';
+                var searchUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(TARGET_PLACE_QUERY);
                 window.open(searchUrl, '_blank');
             }
         });
@@ -1047,7 +1098,7 @@ function showPP(){
                     window.open(url, '_blank');
                 } else {
                     // If still no targetMarker, open a general Maps search for the query
-                    var urlFallback = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(TARGET_PLACE_QUERY + ' ' + CHICAGO_CENTER.lat + ',' + CHICAGO_CENTER.lng);
+                    var urlFallback = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(TARGET_PLACE_QUERY);
                     window.open(urlFallback, '_blank');
                 }
             }, 1200);
@@ -1245,5 +1296,30 @@ function showPP(){
         window.startFaviconSpin = start; window.stopFaviconSpin = stop;
     })();
     </script>
+<style>
+#holiday{text-align:center;padding:0 1rem 1rem}
+#holiday p{font-size:1.15rem;font-weight:700}
+#holiday .lights{height:14px;margin-bottom:.75rem;background:radial-gradient(circle,#ff6b6b 5px,transparent 6px) 0 0/96px 14px,radial-gradient(circle,#ffd166 5px,transparent 6px) 32px 0/96px 14px,radial-gradient(circle,#7bd88f 5px,transparent 6px) 64px 0/96px 14px}
+.flake{position:fixed;top:-2rem;z-index:999;pointer-events:none;color:#fff;opacity:.7;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.flake{display:none}}
+</style>
+<script>
+// Holiday decorations show automatically from December 1 to January 6.
+(function(){
+    var d=new Date(),m=d.getMonth();
+    if(!(m===11||(m===0&&d.getDate()<=6)))return;
+    document.getElementById("holiday").hidden=false;
+    for(var i=0;i<25;i++){
+        var f=document.createElement("span");
+        f.className="flake";f.textContent="❄";f.setAttribute("aria-hidden","true");
+        f.style.left=Math.random()*97+"vw";
+        f.style.fontSize=(8+Math.random()*12)+"px";
+        f.style.animationDuration=(8+Math.random()*10)+"s";
+        f.style.animationDelay=(-Math.random()*18)+"s";
+        document.body.appendChild(f);
+    }
+})();
+</script>
 </body>
 </html>
